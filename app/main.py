@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -81,4 +82,7 @@ def match_job(request: JobMatchRequest):
 
     return result
 
-app.mount("/", StaticFiles(directory="frontend", html=True), name="static")
+# Use absolute path for static files
+frontend_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend")
+app.mount("/", StaticFiles(directory=frontend_path, html=True), name="static")
+
